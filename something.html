@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Priti 🎬</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+.stage{
+  position:relative;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* photos */
+.flashback{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:1s;
+  filter:brightness(0.6);
+}
+
+/* text */
+#text{
+  z-index:2;
+  font-size:20px;
+  text-align:center;
+  max-width:85%;
+}
+
+/* 🎂 cake */
+.cake{
+  position:relative;
+  width:180px;
+  height:180px;
+  margin-top:30px;
+  display:none;
+  cursor:pointer;
+}
+.cake-base{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:90px;
+  background:linear-gradient(#ff4d6d,#8b0000);
+  border-radius:20px;
+}
+.icing{
+  position:absolute;
+  bottom:80px;
+  width:100%;
+  height:60px;
+  background:#fff;
+  border-radius:20px;
+}
+.drip{
+  position:absolute;
+  bottom:60px;
+  width:20px;
+  height:25px;
+  background:#fff;
+  border-radius:10px;
+}
+.drip:nth-child(1){left:20px;}
+.drip:nth-child(2){left:70px;}
+.drip:nth-child(3){left:120px;}
+
+.candle{
+  position:absolute;
+  bottom:140px;
+  left:50%;
+  transform:translateX(-50%);
+  width:10px;
+  height:35px;
+  background:#ffd43b;
+  border-radius:4px;
+}
+.flame{
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:14px;
+  height:20px;
+  background:radial-gradient(circle,#fff 10%,orange 60%,red);
+  border-radius:50%;
+  box-shadow:0 0 20px orange;
+  animation:flicker 0.2s infinite;
+}
+@keyframes flicker{
+  0%{transform:translateX(-50%) scale(1);}
+  50%{transform:translateX(-50%) scale(1.2);}
+  100%{transform:translateX(-50%) scale(1);}
+}
+
+/* 🎁 gift */
+.gift{
+  font-size:60px;
+  margin-top:20px;
+  display:none;
+  cursor:pointer;
+}
+
+/* intro */
+.intro{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation:introFade 3s forwards;
+}
+@keyframes introFade{
+  to{opacity:0;visibility:hidden;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">A Special Birthday Story Begins… 🎬</div>
+
+<!-- 📸 ALL 12 PHOTOS -->
+<img id="flash1" class="flashback" src="photo1.jpg">
+<img id="flash2" class="flashback" src="photo2.jpg">
+<img id="flash3" class="flashback" src="photo3.jpg">
+<img id="flash4" class="flashback" src="photo4.jpg">
+<img id="flash5" class="flashback" src="photo5.jpg">
+<img id="flash6" class="flashback" src="photo6.jpg">
+<img id="flash7" class="flashback" src="photo7.jpg">
+<img id="flash8" class="flashback" src="photo8.jpg">
+<img id="flash9" class="flashback" src="photo9.jpg">
+<img id="flash10" class="flashback" src="photo10.jpg">
+<img id="flash11" class="flashback" src="photo11.jpg">
+<img id="flash12" class="flashback" src="photo12.jpg">
+
+<div class="stage">
+
+<h2>Happy Birthday Priti 🎂</h2>
+<div id="text"></div>
+
+<!-- 🎂 cake -->
+<div class="cake" onclick="cakeClick()">
+  <div class="cake-base"></div>
+  <div class="icing"></div>
+  <div class="drip"></div>
+  <div class="drip"></div>
+  <div class="drip"></div>
+  <div class="candle">
+    <div class="flame" id="flame"></div>
+  </div>
+</div>
+
+<!-- 🎁 gift -->
+<div class="gift" onclick="giftClick()">🎁</div>
+
+</div>
+
+<!-- 🎤 voice -->
+<audio id="voice" src="voice.mp3"></audio>
+
+<script>
+
+/* scenes */
+const scenes=[
+{text:"Every story… has a beginning…",img:"flash1"},
+{text:"When we were just kids… 🧸",img:"flash1"},
+{text:"Then slowly… we grew up…",img:"flash2"},
+{text:"From school days…",img:"flash3"},
+{text:"Through every phase…",img:"flash4"},
+{text:"And today…",img:"flash5"},
+{text:"You’ve become someone truly special 💛",img:"flash5"}
+];
+
+let i=0;
+
+/* typing */
+function typeText(t,cb){
+  let el=document.getElementById("text");
+  el.innerHTML="";
+  let j=0;
+  function type(){
+    if(j<t.length){
+      el.innerHTML+=t[j++];
+      setTimeout(type,30);
+    }else if(cb)setTimeout(cb,1200);
+  }
+  type();
+}
+
+/* show scene */
+function showScene(s,cb){
+  document.querySelectorAll(".flashback").forEach(img=>img.style.opacity=0);
+  if(s.img) document.getElementById(s.img).style.opacity=1;
+  typeText(s.text,cb);
+}
+
+/* play story */
+function play(){
+  if(i<scenes.length){
+    showScene(scenes[i],()=>{
+      i++; play();
+    });
+  }else{
+    document.querySelector(".cake").style.display="block";
+  }
+}
+setTimeout(play,3000);
+
+/* 🎂 cake */
+function cakeClick(){
+  document.getElementById("flame").style.display="none";
+
+  showScene(
+    {text:"No matter how much life changes… 💛",img:"flash3"},
+    ()=>{
+      showScene(
+        {text:"You are always my sister 💛",img:"flash1"},
+        ()=>{
+          showScene(
+            {text:"Happy birthday Priti 🎂",img:"flash5"},
+            ()=>{
+              document.querySelector(".gift").style.display="block";
+            }
+          );
+        }
+      );
+    }
+  );
+}
+
+/* 🎁 gift → slideshow + voice */
+function giftClick(){
+
+  document.querySelector(".cake").style.display="none";
+  document.querySelector(".gift").style.display="none";
+
+  let voice=document.getElementById("voice");
+  voice.currentTime=0;
+  voice.play().catch(()=>{});
+
+  let photos=[
+  "flash1","flash2","flash3","flash4","flash5",
+  "flash6","flash7","flash8","flash9","flash10",
+  "flash11","flash12"
+  ];
+
+  let p=0;
+
+  function slideshow(){
+    document.querySelectorAll(".flashback").forEach(img=>img.style.opacity=0);
+    document.getElementById(photos[p]).style.opacity=1;
+
+    p++;
+    if(p < photos.length){
+      setTimeout(slideshow,2500);
+    }
+  }
+
+  slideshow();
+}
+
+</script>
+
+</body>
+</html>
